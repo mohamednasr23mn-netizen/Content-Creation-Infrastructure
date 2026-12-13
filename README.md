@@ -53,7 +53,7 @@ Content Creation Infrastructure
 | --- | --- | --- | --- |
 | Stable Diffusion WebUI | AGPL-3.0 | توليد صور من وصف نصي | https://github.com/AUTOMATIC1111/stable-diffusion-webui |
 | ComfyUI | GPL-3.0 | توليد صور بسلسلة خطوات مرتبة ومرئية | https://github.com/Comfy-Org/ComfyUI |
-| rembg | MIT | إزالة خلفية الصور | https://github.com/danielgatis/rembg |
+| rembg | MIT (الكود) | إزالة خلفية الصور | https://github.com/danielgatis/rembg |
 | ImageMagick | ImageMagick License (مبنية على Apache-2.0) | معالجة وتعديل الصور بالكود | https://imagemagick.org/ |
 | Pillow | MIT-CMU | مكتبة بايثون لمعالجة الصور | https://python-pillow.org/ |
 
@@ -67,7 +67,7 @@ Content Creation Infrastructure
 
 ### أدوات ليها مجلد خاص
 
-أربع أدوات بتدخل في أكتر من مرحلة في نفس الوقت، فكل واحدة ليها مجلد كامل فيه شرح وتثبيت ومثال جاهز:
+تمانية أدوات بتدخل في أكتر من مرحلة في نفس الوقت، فكل واحدة ليها مجلد كامل فيه شرح وتثبيت ومثال جاهز:
 
 | المجلد | بيعمل إيه |
 | --- | --- |
@@ -75,10 +75,16 @@ Content Creation Infrastructure
 | [ComfyUI](ComfyUI/README.md) | توليد المشاهد بـ workflow ثابت تعيد استخدامه، ومعاه workflow جاهز وسكريبت تشغيله من التيرمنال |
 | [Remotion](Remotion/README.md) | تركيب الفيديو بالكود بـ React: نص وحركة وانتقالات بدل أوامر FFmpeg الطويلة، ومعه مشروع صغير جاهز |
 | [Auto_Editor](Auto_Editor/README.md) | قص الصمت والتوقفات تلقائياً قبل المونتاج، ومعاه وصفة أمر جاهزة |
+| [Real_ESRGAN](Real_ESRGAN/README.md) | تكبير الصور والفيديو من غير ما تبوظ، عشان الستيل يتحمل الشاشة الكبيرة والزوم، ومعاه سكريبت `upscale.sh` للصور والفيديو |
+| [RIFE](RIFE/README.md) | توليد إطارات بين الإطارات عشان الزوم والحركة البطيئة تطلع ناعمة، ومعاه سكريبت `interpolate.sh` |
+| [rembg](rembg/README.md) | فصل الموضوع عن الخلفية عشان تحرّك كل طبقة لوحدها، ومعاه سكريبت `cutout.sh` للصور والفولدرات |
+| [Manim](Manim/README.md) | أرقام وخرايط متحركة للشرح بدل الصور الثابتة، ومعاه مشهد جاهز `scene.py` (عدّاد + خريطة بمسار) |
 
 ## ملاحظة عن التراخيص
 
 كل الأدوات هنا مجانية للاستخدام الشخصي والتجاري من غير اشتراك. أداة واحدة بس، وهي Remotion، ترخيصها مش من تراخيص المصادر المفتوحة المعروفة (Remotion License): مجانية للأفراد وللشركات اللي عندها 3 موظفين أو أقل، ومحتاجة ترخيص مدفوع للشركات الأكبر. التفاصيل في [Remotion/README.md](Remotion/README.md).
+
+ملاحظة على rembg: الكود نفسه MIT، والموديل الافتراضي `u2net` ترخيصه Apache-2.0، وفيه موديل تاني جوه الأداة اسمه `bria-rmbg` ترخيصه من BRIA ومش مسموح للاستخدام التجاري. طالما مغيرتش الموديل، انت على `u2net` وده آمن تجارياً. التفاصيل في [rembg/README.md](rembg/README.md).
 
 معظم الأدوات هنا بترخيص MIT أو GPL أو Apache. فيه كام أداة بترخيص تاني (MPL-2.0 و BSD-3-Clause و LGPL) وكلها برضه مفتوحة المصدر ومجانية. لو هتستخدم أداة في مشروع تجاري، راجع صفحة الترخيص بتاعتها الأول.
 
