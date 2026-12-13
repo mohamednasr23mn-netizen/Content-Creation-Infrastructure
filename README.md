@@ -54,6 +54,8 @@ Content Creation Infrastructure
 | Stable Diffusion WebUI | AGPL-3.0 | توليد صور من وصف نصي | https://github.com/AUTOMATIC1111/stable-diffusion-webui |
 | ComfyUI | GPL-3.0 | توليد صور بسلسلة خطوات مرتبة ومرئية | https://github.com/Comfy-Org/ComfyUI |
 | rembg | MIT (الكود) | إزالة خلفية الصور | https://github.com/danielgatis/rembg |
+| BiRefNet | MIT (الكود والأوزان) | إزالة خلفية بدقة 1024، للشعر والفرو والحواف الرفيعة | https://github.com/ZhengPeng7/BiRefNet |
+| BEN2 | MIT (الكود والأوزان) | إزالة خلفية بمرحلة تصحيح للحواف، وبتشتغل على 4K | https://github.com/PramaLLC/BEN2 |
 | ImageMagick | ImageMagick License (مبنية على Apache-2.0) | معالجة وتعديل الصور بالكود | https://imagemagick.org/ |
 | Pillow | MIT-CMU | مكتبة بايثون لمعالجة الصور | https://python-pillow.org/ |
 
@@ -67,7 +69,7 @@ Content Creation Infrastructure
 
 ### أدوات ليها مجلد خاص
 
-تمانية أدوات بتدخل في أكتر من مرحلة في نفس الوقت، فكل واحدة ليها مجلد كامل فيه شرح وتثبيت ومثال جاهز:
+عشرة أدوات بتدخل في أكتر من مرحلة في نفس الوقت، فكل واحدة ليها مجلد كامل فيه شرح وتثبيت ومثال جاهز:
 
 | المجلد | بيعمل إيه |
 | --- | --- |
@@ -78,6 +80,8 @@ Content Creation Infrastructure
 | [Real_ESRGAN](Real_ESRGAN/README.md) | تكبير الصور والفيديو من غير ما تبوظ، عشان الستيل يتحمل الشاشة الكبيرة والزوم، ومعاه سكريبت `upscale.sh` للصور والفيديو |
 | [RIFE](RIFE/README.md) | توليد إطارات بين الإطارات عشان الزوم والحركة البطيئة تطلع ناعمة، ومعاه سكريبت `interpolate.sh` |
 | [rembg](rembg/README.md) | فصل الموضوع عن الخلفية عشان تحرّك كل طبقة لوحدها، ومعاه سكريبت `cutout.sh` للصور والفولدرات |
+| [BiRefNet](BiRefNet/README.md) | نفس الفصل بس بدقة أعلى: شعر وفرو وحواف رفيعة تطلع نضيفة، ومعاه سكريبت `cutout.py` |
+| [BEN2](BEN2/README.md) | فصل الموضوع بمرحلة تصحيح للحواف، وبيشتغل على 4K وفيديو، ومعاه سكريبت `cutout.py` |
 | [Manim](Manim/README.md) | أرقام وخرايط متحركة للشرح بدل الصور الثابتة، ومعاه مشهد جاهز `scene.py` (عدّاد + خريطة بمسار) |
 
 ## ملاحظة عن التراخيص
@@ -85,6 +89,8 @@ Content Creation Infrastructure
 كل الأدوات هنا مجانية للاستخدام الشخصي والتجاري من غير اشتراك. أداة واحدة بس، وهي Remotion، ترخيصها مش من تراخيص المصادر المفتوحة المعروفة (Remotion License): مجانية للأفراد وللشركات اللي عندها 3 موظفين أو أقل، ومحتاجة ترخيص مدفوع للشركات الأكبر. التفاصيل في [Remotion/README.md](Remotion/README.md).
 
 ملاحظة على rembg: الكود نفسه MIT، والموديل الافتراضي `u2net` ترخيصه Apache-2.0، وفيه موديل تاني جوه الأداة اسمه `bria-rmbg` ترخيصه من BRIA ومش مسموح للاستخدام التجاري. طالما مغيرتش الموديل، انت على `u2net` وده آمن تجارياً. التفاصيل في [rembg/README.md](rembg/README.md).
+
+ملاحظة على أدوات إزالة الخلفية: rembg أسرع وأخف، و`u2net` كفاية في المنتجات والأجسام الصلبة. لو الحواف فيها شعر أو فرو أو حاجة شفافة، استخدم [BiRefNet](BiRefNet/README.md) أو [BEN2](BEN2/README.md)، والاتنين الكود والأوزان بتوعهم MIT. ولو عندك rembg متثبت أصلاً، جرّب `MODEL=birefnet-general` قبل ما تثبت حاجة جديدة، لأن BiRefNet متاح جواه. الفرق بينهم: BiRefNet بيديك ماسك نضيف على 1024 بسرعة معقولة، وBEN2 فيه مرحلة تصحيح زيادة للحواف وبيشتغل على 4K وفيديو.
 
 معظم الأدوات هنا بترخيص MIT أو GPL أو Apache. فيه كام أداة بترخيص تاني (MPL-2.0 و BSD-3-Clause و LGPL) وكلها برضه مفتوحة المصدر ومجانية. لو هتستخدم أداة في مشروع تجاري، راجع صفحة الترخيص بتاعتها الأول.
 
